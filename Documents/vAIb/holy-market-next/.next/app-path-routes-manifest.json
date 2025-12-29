@@ -1,0 +1,23 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/add-business/page": "/add-business",
+  "/auth/forgot-password/page": "/auth/forgot-password",
+  "/auth/login/page": "/auth/login",
+  "/auth/register/page": "/auth/register",
+  "/auth/reset-password/page": "/auth/reset-password",
+  "/christian-businesses/page": "/christian-businesses",
+  "/christian-catalogue/page": "/christian-catalogue",
+  "/community/page": "/community",
+  "/company/page": "/company",
+  "/dashboard/page": "/dashboard",
+  "/favicon.ico/route": "/favicon.ico",
+  "/favorites/page": "/favorites",
+  "/kingdom-values/page": "/kingdom-values",
+  "/page": "/",
+  "/profile/page": "/profile",
+  "/settings/account/page": "/settings/account",
+  "/settings/page": "/settings",
+  "/settings/privacy/page": "/settings/privacy",
+  "/sitemap.xml/route": "/sitemap.xml"
+}

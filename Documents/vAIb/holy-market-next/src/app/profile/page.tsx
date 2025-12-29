@@ -216,10 +216,10 @@ export default function ProfilePage() {
                         }
                       }}
                     />
-                  ) : (
+                    ) : (
                     <div className="w-20 h-20 sm:w-24 sm:h-24 bg-blue-600 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
-                      {(userData.firstName[0] || "").toUpperCase()}{(userData.lastName[0] || "").toUpperCase()}
-                    </div>
+                        {(userData.firstName[0] || "").toUpperCase()}{(userData.lastName[0] || "").toUpperCase()}
+                      </div>
                   )}
                   <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={onChangePhoto} />
                 </div>

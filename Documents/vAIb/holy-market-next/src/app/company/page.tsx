@@ -74,7 +74,7 @@ export default function CompanyPage() {
   };
 
   const handleViewCompany = () => {
-    router.push('/dashboard?tab=business');
+    router.push('/dashboard');
     toast.success("Opening your business...");
   };
 

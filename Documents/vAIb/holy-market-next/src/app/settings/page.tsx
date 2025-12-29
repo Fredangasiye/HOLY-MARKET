@@ -124,8 +124,8 @@ export default function SettingsPage() {
           setBusiness(updatedBusiness);
         } catch { }
       }
-      setUserData(editData);
-      setIsEditing(false);
+    setUserData(editData);
+    setIsEditing(false);
     } else {
       toast.error("Failed to update account. Please try again.");
     }

@@ -28,7 +28,8 @@ import {
   MapPin,
   ExternalLink,
   LogOut,
-  ArrowLeft
+  ArrowLeft,
+  Camera
 } from "lucide-react";
 import toast from "react-hot-toast";
 import Link from "next/link";
@@ -54,16 +55,6 @@ export default function DashboardPage() {
     } catch { }
   }, []);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const tab = params.get('tab');
-      if (tab === 'business' || tab === 'profile') {
-        setActiveTab(tab);
-      }
-    } catch { }
-  }, []);
 
 
   const handleEditProfile = () => {
@@ -171,37 +162,6 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gradient-to-br from-faith-blue via-faith-dark to-faith-gold overflow-x-hidden">
       <Header title="Dashboard" showBackButton={true} backPath="/" />
 
-      {/* Tab Navigation */}
-      <section className="py-6 bg-white/10 dark:bg-black/20 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap gap-3 justify-center" role="tablist" aria-label="Dashboard tabs">
-            <button
-              onClick={() => setActiveTab("profile")}
-              role="tab"
-              aria-selected={activeTab === "profile"}
-              className={`flex items-center gap-2 px-7 py-3 rounded-full transition-all duration-300 border-2 ${activeTab === "profile"
-                ? "bg-faith-gold text-faith-blue font-semibold border-faith-gold shadow-md"
-                : "bg-transparent text-white hover:bg-white/10 border-transparent"
-                }`}
-            >
-              <User className="w-4 h-4" />
-              Profile
-            </button>
-            <button
-              onClick={() => setActiveTab("business")}
-              role="tab"
-              aria-selected={activeTab === "business"}
-              className={`flex items-center gap-2 px-7 py-3 rounded-full transition-all duration-300 border-2 ${activeTab === "business"
-                ? "bg-faith-gold text-faith-blue font-semibold border-faith-gold shadow-md"
-                : "bg-transparent text-white hover:bg-white/10 border-transparent"
-                }`}
-            >
-              <Building2 className="w-4 h-4" />
-              My Business
-            </button>
-          </div>
-        </div>
-      </section>
 
       {/* Hero Welcome Strip */}
       <section className="pt-4">
@@ -217,7 +177,7 @@ export default function DashboardPage() {
               </div>
               <div className="hidden sm:flex gap-2">
                 <Link
-                  href={hasBusiness ? "/dashboard?tab=business" : "/add-business"}
+                  href={hasBusiness ? "/dashboard" : "/add-business"}
                   className="px-3 py-2 rounded-lg bg-faith-gold text-faith-blue text-sm font-semibold hover:bg-faith-gold/80 transition-colors"
                 >
                   {hasBusiness ? 'My Business' : 'Add Business'}
@@ -229,14 +189,13 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Content */}
+      {/* Content - Combined Profile & Business */}
       <section className="py-8 pb-32">
         <div className="container mx-auto px-4">
-          {activeTab === "profile" && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-6"
+            className="space-y-6"
             >
               {/* Profile Header Card */}
               <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
@@ -267,7 +226,7 @@ export default function DashboardPage() {
                       <div className="flex items-center justify-center sm:justify-start gap-2 text-white/80">
                         <Mail className="w-4 h-4 flex-shrink-0" />
                         <span className="text-xs sm:text-sm md:text-base break-all sm:truncate">{user?.email || 'user@example.com'}</span>
-                      </div>
+                        </div>
                       {user?.phone && (
                         <div className="flex items-center justify-center sm:justify-start gap-2 text-white/70">
                           <Phone className="w-4 h-4 flex-shrink-0" />
@@ -279,16 +238,16 @@ export default function DashboardPage() {
                         <span className="text-xs sm:text-sm">Member since {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Recently'}</span>
                       </div>
                     </div>
-                    <button
-                      onClick={handleEditProfile}
+                      <button
+                        onClick={handleEditProfile}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-faith-gold text-faith-blue font-semibold hover:bg-faith-gold/80 transition-colors shadow-lg hover:shadow-xl text-sm sm:text-base"
-                    >
-                      <Edit className="w-4 h-4" />
-                      Edit Profile
-                    </button>
+                      >
+                        <Edit className="w-4 h-4" />
+                        Edit Profile
+                      </button>
                   </div>
                 </div>
-              </div>
+                    </div>
 
               {/* Account Info Card */}
               <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
@@ -315,14 +274,14 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="mt-4 pt-4 border-t border-white/10">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 text-white rounded-full text-xs border border-white/20">
-                      <User className="w-3.5 h-3.5" /> {user?.authProvider === 'google' ? 'Google Account' : 'Email Account'}
-                    </span>
-                    <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 text-white rounded-full text-xs border border-white/20">
-                      <Building2 className="w-3.5 h-3.5" /> Christian Business Member
-                    </span>
-                  </div>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 text-white rounded-full text-xs border border-white/20">
+                          <User className="w-3.5 h-3.5" /> {user?.authProvider === 'google' ? 'Google Account' : 'Email Account'}
+                        </span>
+                        <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 text-white rounded-full text-xs border border-white/20">
+                          <Building2 className="w-3.5 h-3.5" /> Christian Business Member
+                        </span>
+                      </div>
                 </div>
               </div>
 
@@ -345,20 +304,13 @@ export default function DashboardPage() {
                   ))}
                 </div>
               </div>
-            </motion.div>
-          )}
 
-          {activeTab === "business" && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-6"
-            >
+              {/* Business Section */}
               {!hasBusiness ? (
-                <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-12 border border-white/20 shadow-lg text-center">
+                <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-8 sm:p-12 border border-white/20 shadow-lg text-center">
                   <Building2 className="w-16 h-16 text-faith-gold mx-auto mb-4" />
-                  <h3 className="text-2xl font-display font-bold text-white mb-2">No Business Profile</h3>
-                  <p className="text-white/70 mb-6">Create your business profile to get started</p>
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-2">No Business Profile</h3>
+                  <p className="text-white/70 mb-6 text-sm sm:text-base">Create your business profile to get started</p>
                   <button
                     onClick={handleEditBusiness}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-faith-gold text-faith-blue font-semibold hover:bg-faith-gold/80 transition-colors shadow-lg"
@@ -366,14 +318,18 @@ export default function DashboardPage() {
                     <Plus className="w-5 h-5" />
                     Add Your Business
                   </button>
-                </div>
+                        </div>
               ) : (
                 <>
                   {/* Business Header Card */}
                   <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
                       <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-gradient-to-br from-faith-gold/20 to-faith-blue/20 flex-shrink-0 flex items-center justify-center mx-auto sm:mx-0">
-                        <Building2 className="w-12 h-12 sm:w-16 sm:h-16 text-faith-gold" />
+                        {business?.profileImage ? (
+                          <img src={business.profileImage} alt={business.businessName} className="w-full h-full object-cover" />
+                        ) : (
+                          <Building2 className="w-12 h-12 sm:w-16 sm:h-16 text-faith-gold" />
+                        )}
                       </div>
                       <div className="flex-1 min-w-0 w-full">
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-3">
@@ -398,17 +354,34 @@ export default function DashboardPage() {
                               )}
                             </div>
                           </div>
-                          <button
-                            onClick={handleEditBusiness}
+                      <button
+                        onClick={handleEditBusiness}
                             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-faith-gold text-faith-blue font-semibold hover:bg-faith-gold/80 transition-colors shadow-lg text-sm sm:text-base"
-                          >
-                            <Edit className="w-4 h-4" />
-                            Edit
-                          </button>
-                        </div>
-                      </div>
+                      >
+                        <Edit className="w-4 h-4" />
+                        Edit Business
+                      </button>
+                    </div>
                     </div>
                   </div>
+                </div>
+
+                  {/* Business Images Gallery */}
+                  {business?.businessImages && business.businessImages.length > 0 && (
+                    <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
+                      <h3 className="text-lg sm:text-xl font-display font-bold text-white mb-4 flex items-center gap-2">
+                        <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-faith-gold" />
+                        Business Gallery
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {business.businessImages.slice(0, 3).map((img: string, idx: number) => (
+                          <div key={idx} className="aspect-video rounded-lg overflow-hidden bg-white/5 border border-white/10">
+                            <img src={img} alt={`Business image ${idx + 1}`} className="w-full h-full object-cover" />
+                      </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Business Details Card */}
                   <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20 shadow-lg">
@@ -495,14 +468,13 @@ export default function DashboardPage() {
                         <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                           <div className="text-2xl font-bold text-faith-gold mb-1">{business?.foundedYear ? new Date().getFullYear() - parseInt(business.foundedYear) : '0'}</div>
                           <div className="text-xs text-white/70 uppercase tracking-wide">Years</div>
-                        </div>
-                      </div>
-                    </div>
                   </div>
+                </div>
+              </div>
+                </div>
                 </>
               )}
             </motion.div>
-          )}
         </div>
       </section>
 

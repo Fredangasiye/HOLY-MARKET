@@ -6,24 +6,39 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth } from "@/lib/auth-context";
+import { useRouter } from "next/navigation";
+import BusinessRequiredModal from "@/components/BusinessRequiredModal";
 
 export default function ChristianBusinessesPage() {
   const { user } = useAuth();
+  const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showBusinessModal, setShowBusinessModal] = useState(false);
+  const [pendingBusiness, setPendingBusiness] = useState<any>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const handleWhatsApp = (business: any) => {
     const hasBusiness = typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true';
     if (!user || !hasBusiness) {
-      toast.error('Add your business first to contact others via WhatsApp.');
-      window.location.href = '/add-business';
+      setPendingBusiness(business);
+      setShowBusinessModal(true);
       return;
     }
     const message = `Hello! I'm interested in learning more about ${business.name}.`;
     const whatsappUrl = `https://wa.me/${business.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
     toast.success(`Opening WhatsApp chat with ${business.name}`);
+  };
+
+  const handleAddNow = () => {
+    setShowBusinessModal(false);
+    router.push('/add-business');
+  };
+
+  const handleModalClose = () => {
+    setShowBusinessModal(false);
+    setPendingBusiness(null);
   };
 
   const handleEmail = (email: string) => {
@@ -334,6 +349,13 @@ export default function ChristianBusinessesPage() {
           )}
         </div>
       </section>
+
+      {/* Business Required Modal */}
+      <BusinessRequiredModal
+        isOpen={showBusinessModal}
+        onClose={handleModalClose}
+        onAddNow={handleAddNow}
+      />
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-white/10">

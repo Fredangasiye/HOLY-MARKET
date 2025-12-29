@@ -17,7 +17,7 @@ export default function HomePage() {
 
   const handleFABClick = () => {
     const hasBusiness = typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true';
-    router.push(hasBusiness ? "/dashboard?tab=business" : "/add-business");
+    router.push(hasBusiness ? "/dashboard" : "/add-business");
     if (navigator.vibrate) {
       navigator.vibrate(50);
     }
@@ -60,7 +60,7 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <Link href={typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true' ? "/dashboard?tab=business" : "/add-business"} className="px-8 py-4 bg-purple-600 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg">
+            <Link href={typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true' ? "/dashboard" : "/add-business"} className="px-8 py-4 bg-purple-600 text-white font-bold rounded-full hover:scale-105 transition-transform shadow-lg">
               {typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true' ? 'My Business' : 'Add a Business'}
             </Link>
             <Link href="/christian-businesses" className="px-8 py-4 bg-white/20 text-white font-bold rounded-full hover:scale-105 transition-transform backdrop-blur-sm">

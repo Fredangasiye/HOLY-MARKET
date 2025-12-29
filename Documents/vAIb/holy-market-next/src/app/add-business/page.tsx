@@ -227,12 +227,25 @@ export default function AddBusinessPage() {
   };
 
   const handleImageUpload = (field: 'profileImage' | 'businessImages', file: File) => {
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select a valid image file');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Image must be under 5MB');
+      return;
+    }
+
     if (field === 'profileImage') {
       setFormData(prev => ({
         ...prev,
         profileImage: file
       }));
     } else {
+      if (formData.businessImages.length >= 3) {
+        toast.error('Maximum 3 business images allowed');
+        return;
+      }
       setFormData(prev => ({
         ...prev,
         businessImages: [...prev.businessImages, file]
@@ -289,15 +302,22 @@ export default function AddBusinessPage() {
     setIsSubmitting(true);
 
     try {
+      // Convert File objects to URLs for storage
+      const businessProfileToSave = {
+        ...formData,
+        profileImage: formData.profileImage ? URL.createObjectURL(formData.profileImage) : null,
+        businessImages: formData.businessImages.map(img => URL.createObjectURL(img))
+      };
+
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 2000));
 
       try {
         localStorage.setItem('hasBusiness', 'true');
-        localStorage.setItem('businessProfile', JSON.stringify(formData));
+        localStorage.setItem('businessProfile', JSON.stringify(businessProfileToSave));
       } catch { }
-      // Redirect to dashboard (My Business tab) after successful submission
-      router.push('/dashboard?tab=business');
+      // Redirect to dashboard after successful submission
+      router.push('/dashboard');
       return;
 
 
@@ -512,12 +532,22 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">Website</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.website}
                       onChange={(e) => handleInputChange('website', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('website', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
-                      placeholder="https://yourwebsite.com"
+                      placeholder="yourwebsite.com or https://yourwebsite.com"
                     />
+                    {formData.website && !formData.website.match(/^https?:\/\//i) && formData.website.includes('.') && (
+                      <p className="text-white/60 text-xs mt-1">Will be saved as https://{formData.website}</p>
+                    )}
                   </div>
                 </div>
 
@@ -798,9 +828,16 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">Facebook</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.facebook}
                       onChange={(e) => handleInputChange('facebook', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('facebook', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://facebook.com/yourpage"
                     />
@@ -809,9 +846,16 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">Instagram</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.instagram}
                       onChange={(e) => handleInputChange('instagram', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('instagram', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://instagram.com/yourpage"
                     />
@@ -820,9 +864,16 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">LinkedIn</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.linkedin}
                       onChange={(e) => handleInputChange('linkedin', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('linkedin', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://linkedin.com/company/yourcompany"
                     />
@@ -831,9 +882,16 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">Twitter</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.twitter}
                       onChange={(e) => handleInputChange('twitter', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('twitter', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://twitter.com/yourhandle"
                     />
@@ -842,9 +900,16 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">YouTube</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.youtube}
                       onChange={(e) => handleInputChange('youtube', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('youtube', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://youtube.com/yourchannel"
                     />
@@ -853,12 +918,116 @@ export default function AddBusinessPage() {
                   <div>
                     <label className="block text-white font-medium mb-2">TikTok</label>
                     <input
-                      type="url"
+                      type="text"
                       value={formData.tiktok}
                       onChange={(e) => handleInputChange('tiktok', e.target.value)}
+                      onBlur={(e) => {
+                        let value = e.target.value.trim();
+                        if (value && !value.match(/^https?:\/\//i) && value.includes('.')) {
+                          value = `https://${value}`;
+                          handleInputChange('tiktok', value);
+                        }
+                      }}
                       className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-faith-gold"
                       placeholder="https://tiktok.com/@yourhandle"
                     />
+                  </div>
+                </div>
+              </div>
+
+              {/* Images Section */}
+              <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                <h2 className="text-2xl font-display font-bold text-white mb-6 flex items-center gap-2">
+                  <Camera className="w-6 h-6 text-faith-gold" />
+                  Business Images
+                </h2>
+
+                <div className="space-y-6">
+                  {/* Profile Image */}
+                  <div>
+                    <label className="block text-white font-medium mb-2">Business Profile Image (Optional)</label>
+                    <div className="flex items-center gap-4">
+                      {formData.profileImage ? (
+                        <div className="relative w-32 h-32 rounded-lg overflow-hidden border-2 border-faith-gold">
+                          <img
+                            src={URL.createObjectURL(formData.profileImage)}
+                            alt="Profile"
+                            className="w-full h-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setFormData(prev => ({ ...prev, profileImage: null }))}
+                            className="absolute top-1 right-1 p-1 bg-red-500 rounded-full text-white hover:bg-red-600"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <label className="w-32 h-32 rounded-lg border-2 border-dashed border-white/30 flex items-center justify-center cursor-pointer hover:border-faith-gold transition-colors">
+                          <div className="text-center">
+                            <Upload className="w-8 h-8 text-white/50 mx-auto mb-2" />
+                            <span className="text-xs text-white/70">Upload</span>
+                          </div>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleImageUpload('profileImage', file);
+                            }}
+                          />
+                        </label>
+                      )}
+                      <div className="flex-1">
+                        <p className="text-white/70 text-sm">Upload a profile image for your business (square image recommended)</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Business Images */}
+                  <div>
+                    <label className="block text-white font-medium mb-2">
+                      Business Gallery Images (Optional) - Maximum 3 images
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                      {formData.businessImages.map((img, index) => (
+                        <div key={index} className="relative aspect-video rounded-lg overflow-hidden border-2 border-faith-gold">
+                          <img
+                            src={URL.createObjectURL(img)}
+                            alt={`Business ${index + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeImage(index)}
+                            className="absolute top-1 right-1 p-1 bg-red-500 rounded-full text-white hover:bg-red-600"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                      {formData.businessImages.length < 3 && (
+                        <label className="aspect-video rounded-lg border-2 border-dashed border-white/30 flex items-center justify-center cursor-pointer hover:border-faith-gold transition-colors">
+                          <div className="text-center">
+                            <Upload className="w-8 h-8 text-white/50 mx-auto mb-2" />
+                            <span className="text-xs text-white/70">Add Image</span>
+                          </div>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleImageUpload('businessImages', file);
+                            }}
+                          />
+                        </label>
+                      )}
+                    </div>
+                    <p className="text-white/70 text-sm">
+                      {formData.businessImages.length}/3 images uploaded. Upload up to 3 images showcasing your business.
+                    </p>
                   </div>
                 </div>
               </div>

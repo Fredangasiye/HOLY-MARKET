@@ -6,10 +6,15 @@ import { ArrowLeft, Heart, Building2, MapPin, Phone, Mail, MessageCircle, Star }
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { useAuth } from "@/lib/auth-context";
+import { useRouter } from "next/navigation";
+import BusinessRequiredModal from "@/components/BusinessRequiredModal";
 
 export default function FavoritesPage() {
   const { user } = useAuth();
+  const router = useRouter();
   const [favorites, setFavorites] = useState([] as any[]);
+  const [showBusinessModal, setShowBusinessModal] = useState(false);
+  const [pendingCompany, setPendingCompany] = useState<any>(null);
 
   const removeFavorite = (id: string) => {
     setFavorites(favorites.filter(fav => fav.id !== id));
@@ -19,14 +24,24 @@ export default function FavoritesPage() {
   const handleWhatsApp = (company: any) => {
     const hasBusiness = typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true';
     if (!user || !hasBusiness) {
-      toast.error('Add your business first to contact others via WhatsApp.');
-      window.location.href = '/add-business';
+      setPendingCompany(company);
+      setShowBusinessModal(true);
       return;
     }
     if (company.whatsappNumber) {
       const message = encodeURIComponent(`Hi, I found your business ${company.businessName} on HOLY-MARKET. I'd like to learn more about your services.`);
       window.open(`https://wa.me/${company.whatsappNumber.replace(/[^\d]/g, '')}?text=${message}`, '_blank');
     }
+  };
+
+  const handleAddNow = () => {
+    setShowBusinessModal(false);
+    router.push('/add-business');
+  };
+
+  const handleModalClose = () => {
+    setShowBusinessModal(false);
+    setPendingCompany(null);
   };
 
   const handleEmail = (email: string) => {
@@ -190,6 +205,13 @@ export default function FavoritesPage() {
           )}
         </div>
       </main>
+
+      {/* Business Required Modal */}
+      <BusinessRequiredModal
+        isOpen={showBusinessModal}
+        onClose={handleModalClose}
+        onAddNow={handleAddNow}
+      />
     </div>
   );
 }

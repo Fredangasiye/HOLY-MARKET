@@ -1,0 +1,3 @@
+module.exports=[23953,a=>{"use strict";a.s(["default",()=>c]);var b=a.i(87924);function c({error:a,reset:c}){return(0,b.jsx)("html",{children:(0,b.jsx)("body",{children:(0,b.jsx)("main",{className:"min-h-[60vh] grid place-items-center p-8 text-center",children:(0,b.jsxs)("div",{children:[(0,b.jsx)("h1",{className:"text-3xl font-semibold",children:"Something went wrong"}),(0,b.jsx)("p",{className:"mt-2 text-sm text-gray-500",children:"An unexpected error occurred."}),(0,b.jsx)("button",{onClick:c,className:"mt-6 inline-block rounded-md bg-black text-white px-4 py-2",children:"Try again"})]})})})})}}];
+
+//# sourceMappingURL=src_app_error_tsx_22278d09._.js.map

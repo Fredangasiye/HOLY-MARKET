@@ -19,7 +19,7 @@ export default function Header({ title, showBackButton = false, backPath }: Head
   const { user, signOut } = useAuth();
 
   const handleBackClick = () => {
-    router.back();
+      router.back();
   };
 
   return (
@@ -77,7 +77,7 @@ export default function Header({ title, showBackButton = false, backPath }: Head
               </motion.button>
             </>
           ) : (
-            <Link href={typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true' ? "/dashboard?tab=business" : "/add-business"}>
+            <Link href={typeof window !== 'undefined' && localStorage.getItem('hasBusiness') === 'true' ? "/dashboard" : "/add-business"}>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}

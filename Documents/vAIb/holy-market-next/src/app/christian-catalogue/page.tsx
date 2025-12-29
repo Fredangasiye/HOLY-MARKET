@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { BookOpen, Search, Filter, Download, Star, Heart, Church, User, Info, ArrowLeft, ExternalLink, Play, FileText, Video, Music, Image, Building2 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import SearchBar from "@/components/SearchBar";
 
 export default function ChristianCataloguePage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -285,23 +286,12 @@ export default function ChristianCataloguePage() {
             className="max-w-4xl mx-auto"
           >
             {/* Search Bar */}
-            <div className="relative mb-4 sm:mb-6">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 z-10 pointer-events-none">
-                <Search className="text-white w-5 h-5 opacity-90" strokeWidth={2.5} />
-              </div>
-              <div className="search-input-wrapper rounded-full border-2 border-emerald-400/60 bg-emerald-900/80 shadow-lg">
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder="Search resources..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-form-type="other"
-                  className="search-input-mobile w-full pl-12 pr-4 py-3.5 sm:py-4 rounded-full bg-transparent text-white text-base outline-none border-0"
-                />
-              </div>
+            <div className="mb-4 sm:mb-6">
+              <SearchBar
+                value={searchTerm}
+                onChange={setSearchTerm}
+                placeholder="Search resources..."
+              />
             </div>
 
             {/* Category Filter */}
@@ -426,8 +416,8 @@ export default function ChristianCataloguePage() {
       <section className="py-10 bg-white/10 dark:bg-black/20 backdrop-blur-sm pb-32">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
             className="max-w-6xl mx-auto"
           >
             <div className="text-center mb-8">
@@ -436,8 +426,8 @@ export default function ChristianCataloguePage() {
                 Churches in South Africa
               </h2>
               <p className="text-white/80 text-lg">Find Christian churches near you</p>
-            </div>
-            
+                        </div>
+
             <div className="bg-white/10 dark:bg-black/20 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-white/20">
               <div className="w-full h-[400px] sm:h-[500px] rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 relative">
                 <iframe
@@ -458,15 +448,15 @@ export default function ChristianCataloguePage() {
                 </p>
                 <a 
                   href="https://www.google.com/maps/search/churches+in+South+Africa" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                        target="_blank"
+                        rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-emerald-400 text-white rounded-lg hover:bg-emerald-500 transition-colors font-semibold shadow-lg hover:shadow-xl text-sm sm:text-base"
                 >
                   <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
                   Search Churches on Google Maps
                 </a>
               </div>
-            </div>
+          </div>
           </motion.div>
         </div>
       </section>

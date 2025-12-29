@@ -1,0 +1,26 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [],
+    "[project]/src/app/about/page": [],
+    "[project]/src/app/add-business/page": [],
+    "[project]/src/app/auth/forgot-password/page": [],
+    "[project]/src/app/auth/login/page": [],
+    "[project]/src/app/auth/register/page": [],
+    "[project]/src/app/auth/reset-password/page": [],
+    "[project]/src/app/christian-businesses/page": [],
+    "[project]/src/app/christian-catalogue/page": [],
+    "[project]/src/app/community/page": [],
+    "[project]/src/app/company/page": [],
+    "[project]/src/app/dashboard/page": [],
+    "[project]/src/app/favorites/page": [],
+    "[project]/src/app/kingdom-values/page": [],
+    "[project]/src/app/page": [],
+    "[project]/src/app/profile/page": [],
+    "[project]/src/app/settings/account/page": [],
+    "[project]/src/app/settings/page": [],
+    "[project]/src/app/settings/privacy/page": []
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}
